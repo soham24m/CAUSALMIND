@@ -4,11 +4,13 @@
 
 CAUSALMIND is an evidence-first incident investigation prototype. It takes an abnormal service signal, examines supplied metric, log, trace, dependency and change observations, compares candidate upstream causes, and produces a cited report. If the evidence does not support a causal path, it returns **insufficient evidence**.
 
+Project context: [HyperLearningTech Winter Hackathon ’26](https://hackathon.hyperlearningtech.in/). This transfer preserves CAUSALMIND’s existing development history. It does not claim the project was created from scratch during the event build window.
+
 The current release is a deterministic local demo. Its example telemetry is simulated fixture data. It is not connected to production monitoring, does not use an LLM, and cannot change infrastructure.
 
 ## Working demo
 
-Open the [hosted GitHub Pages demo](https://soham24m.github.io/-IITM-FedEx-Hackathon/). Select **Database connection exhaustion** or **Insufficient evidence**, run the investigation, then inspect the timeline, dependency path, alternatives, evidence score and report. The UI loads the same JSON fixtures used by the backend. You can edit the input JSON and export JSON or Markdown reports.
+Open the [hosted GitHub Pages demo](https://soham24m.github.io/CAUSALMIND/). Select **Database connection exhaustion** or **Insufficient evidence**, run the investigation, then inspect the timeline, dependency path, alternatives, evidence score and report. The UI loads the same JSON fixtures used by the backend. You can edit the input JSON and export JSON or Markdown reports.
 
 ![CAUSALMIND evidence-first incident investigation flow](docs/assets/causalmind-evidence-flow.svg)
 

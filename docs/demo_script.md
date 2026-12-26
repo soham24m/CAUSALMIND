@@ -1,27 +1,24 @@
-# CAUSALMIND browser demo script
+# CAUSALMIND demo walkthrough
 
-Estimated time is 3–4 minutes. Open the [hosted demo](https://soham24m.github.io/-IITM-FedEx-Hackathon/) in a browser. The starter records are simulated examples, and the page makes no external calls.
+Project context for [HyperLearningTech Winter Hackathon ’26](https://hackathon.hyperlearningtech.in/). This repository keeps CAUSALMIND’s existing commit history, so it does not claim a fresh build history for the event.
 
-## 1. Set up the investigation
+Open the [hosted demo](https://soham24m.github.io/CAUSALMIND/) or serve `docs/` locally. The page uses simulated fixture data and makes no external telemetry calls.
 
-On Live Monitoring, point out the signal summary, four evidence items, and the read-only label. Select **Run investigation** to open the Investigation Center. Show the JSON input with its signal, evidence IDs, timestamps, sources, and dependency edges.
+## Database connection exhaustion
 
-## 2. Follow the evidence
+1. On Overview, select **Database connection exhaustion** and choose **Run investigation**.
+2. In Investigation Center, review the fixture input and the completed or unavailable evidence workers. The metric, log, trace, dependency and change records have explicit fixture sources and timestamps.
+3. Open Causal Graph. Follow the configured `orders-db → payment-api` dependency path. The path is evidence context, not proof by itself.
+4. Open Evidence & Alternatives. Review supporting and contradicting observations and the competing release hypothesis.
+5. Open Diagnosis Report. The result names `orders-db` as a probable upstream contributor with cited evidence. The support score is not a probability, and the report remains unverified because live sources and independent corroboration are not connected.
+6. Download JSON or Markdown to inspect the exported report.
 
-Select **Investigate evidence**. The workflow panel validates the input, ranks components, and checks citations. Return to Live Monitoring to show the timeline and the 73/100 support score. Explain that the score is not a probability.
+## Insufficient evidence
 
-## 3. Review the causal path
+1. Select **Insufficient evidence** in the scenario control.
+2. Run the investigation and inspect the Diagnosis Report.
+3. Confirm that the report says the root cause could not be established and does not provide a cause.
 
-Open Causal Graph. The configured path runs from `storage-node` to `checkout-api`, with a downstream edge to `identity-api`. Explain that a dependency path supports an investigation but does not prove causation.
+## Scope
 
-## 4. Challenge the candidate
-
-Open Verification Center. The leading candidate is `storage-node`, supported by `ev-001`. The critic notes that incident history and independent live corroboration are missing. Show the competing component rankings and the zero historical support.
-
-## 5. Export the report
-
-Open Diagnosis Reports and use the JSON or Markdown download controls. Explain that no remediation is applied. The approval package example stays blocked when a diagnosis is unsupported.
-
-## Scope statement
-
-This is an interactive no-key model using editable example or user-entered evidence. It does not connect to a live shop platform or telemetry service. The backend adapters and live data platform remain future implementation work.
+The browser app runs a deterministic model on editable demo or user-entered evidence. It does not connect to a live shop platform, Prometheus, Loki, Jaeger or OpenTelemetry. The local FastAPI API runs the same checked-in fixtures. Neither workflow changes infrastructure.
